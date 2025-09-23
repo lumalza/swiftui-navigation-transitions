@@ -6,6 +6,8 @@ struct App: SwiftUI.App {
 	init() {
 		customizeNavigationBarAppearance()
 		customizeTabBarAppearance()
+        UINavigationController.enableCustomTransitions()
+
 	}
 
 	// https://developer.apple.com/documentation/technotes/tn3106-customizing-uinavigationbar-appearance

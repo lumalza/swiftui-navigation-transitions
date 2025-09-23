@@ -115,7 +115,8 @@ private struct AssociatedKeys {
 extension UINavigationController {
     var defaultDelegate: (any UINavigationControllerDelegate)? {
         get {
-            return objc_getAssociatedObject(self, &AssociatedKeys.defaultDelegate) as? any UINavigationControllerDelegate
+            let object = objc_getAssociatedObject(self, &AssociatedKeys.defaultDelegate) as? any UINavigationControllerDelegate
+            return object
         }
         set {
             objc_setAssociatedObject(self, &AssociatedKeys.defaultDelegate, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
@@ -124,7 +125,8 @@ extension UINavigationController {
 
     var customDelegate: NavigationTransitionDelegate? {
         get {
-            return objc_getAssociatedObject(self, &AssociatedKeys.customDelegate) as? NavigationTransitionDelegate
+            let object = objc_getAssociatedObject(self, &AssociatedKeys.customDelegate) as? NavigationTransitionDelegate
+            return object
         }
         set {
             delegate = newValue
@@ -136,8 +138,6 @@ extension UINavigationController {
 		_ transition: AnyNavigationTransition,
 		interactivity: AnyNavigationTransition.Interactivity = .default
 	) {
-        UINavigationController.swizzle()
-
 		if defaultDelegate == nil {
 			defaultDelegate = delegate
 		}
@@ -197,6 +197,14 @@ extension UINavigationController {
 		#endif
 	}
 
+    public static func enableCustomTransitions() {
+        _ = swizzleOnce
+    }
+
+    private static let swizzleOnce: Void = {
+        swizzle()
+    }()
+
     private static func swizzle() {
         let originalMethods: [(Selector, Selector)] = [
             (#selector(UINavigationController.setViewControllers(_:animated:)), #selector(swizzled_setViewControllers(_:animated:))),
@@ -217,7 +225,6 @@ extension UINavigationController {
 
     @objc private func swizzled_setViewControllers(_ viewControllers: [UIViewController], animated: Bool) {
         if let transitionDelegate = self.customDelegate {
-            // POZOR: Voláme `swizzled_...`, protože to má teď původní implementaci!
             self.swizzled_setViewControllers(viewControllers, animated: transitionDelegate.transition.animation != nil)
         } else {
             self.swizzled_setViewControllers(viewControllers, animated: animated)
@@ -279,7 +286,8 @@ extension UINavigationController {
 
     var defaultPanRecognizer: UIPanGestureRecognizer! {
         get {
-            return objc_getAssociatedObject(self, &AssociatedKeys.defaultPanRecognizer) as? UIPanGestureRecognizer
+            let object = objc_getAssociatedObject(self, &AssociatedKeys.defaultPanRecognizer) as? UIPanGestureRecognizer
+            return object
         }
         set {
             objc_setAssociatedObject(self, &AssociatedKeys.defaultPanRecognizer, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
@@ -288,7 +296,8 @@ extension UINavigationController {
 
     var edgePanRecognizer: UIScreenEdgePanGestureRecognizer! {
         get {
-            return objc_getAssociatedObject(self, &AssociatedKeys.edgePanRecognizer) as? UIScreenEdgePanGestureRecognizer
+            let object = objc_getAssociatedObject(self, &AssociatedKeys.edgePanRecognizer) as? UIScreenEdgePanGestureRecognizer
+            return object
         }
         set {
             objc_setAssociatedObject(self, &AssociatedKeys.edgePanRecognizer, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
@@ -297,7 +306,8 @@ extension UINavigationController {
 
     var panRecognizer: UIPanGestureRecognizer! {
         get {
-            return objc_getAssociatedObject(self, &AssociatedKeys.panRecognizer) as? UIPanGestureRecognizer
+            let object = objc_getAssociatedObject(self, &AssociatedKeys.panRecognizer) as? UIPanGestureRecognizer
+            return object
         }
         set {
             objc_setAssociatedObject(self, &AssociatedKeys.panRecognizer, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
@@ -308,7 +318,8 @@ extension UINavigationController {
 extension UIGestureRecognizer {
     var strongDelegate: (any UIGestureRecognizerDelegate)? {
         get {
-            return objc_getAssociatedObject(self, &AssociatedKeys.strongDelegate) as? any UIGestureRecognizerDelegate
+            let object = objc_getAssociatedObject(self, &AssociatedKeys.strongDelegate) as? any UIGestureRecognizerDelegate
+            return object
         }
         set {
             self.delegate = newValue
