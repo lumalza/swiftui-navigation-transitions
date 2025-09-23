@@ -115,8 +115,7 @@ private struct AssociatedKeys {
 extension UINavigationController {
     var defaultDelegate: (any UINavigationControllerDelegate)? {
         get {
-            let object = objc_getAssociatedObject(self, &AssociatedKeys.defaultDelegate) as? any UINavigationControllerDelegate
-            return object
+            return objc_getAssociatedObject(self, &AssociatedKeys.defaultDelegate) as? any UINavigationControllerDelegate
         }
         set {
             objc_setAssociatedObject(self, &AssociatedKeys.defaultDelegate, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
@@ -125,8 +124,7 @@ extension UINavigationController {
 
     var customDelegate: NavigationTransitionDelegate? {
         get {
-            let object = objc_getAssociatedObject(self, &AssociatedKeys.customDelegate) as? NavigationTransitionDelegate
-            return object
+            return objc_getAssociatedObject(self, &AssociatedKeys.customDelegate) as? NavigationTransitionDelegate
         }
         set {
             delegate = newValue
@@ -286,8 +284,7 @@ extension UINavigationController {
 
     var defaultPanRecognizer: UIPanGestureRecognizer! {
         get {
-            let object = objc_getAssociatedObject(self, &AssociatedKeys.defaultPanRecognizer) as? UIPanGestureRecognizer
-            return object
+            return objc_getAssociatedObject(self, &AssociatedKeys.defaultPanRecognizer) as? UIPanGestureRecognizer
         }
         set {
             objc_setAssociatedObject(self, &AssociatedKeys.defaultPanRecognizer, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
@@ -296,8 +293,7 @@ extension UINavigationController {
 
     var edgePanRecognizer: UIScreenEdgePanGestureRecognizer! {
         get {
-            let object = objc_getAssociatedObject(self, &AssociatedKeys.edgePanRecognizer) as? UIScreenEdgePanGestureRecognizer
-            return object
+            return objc_getAssociatedObject(self, &AssociatedKeys.edgePanRecognizer) as? UIScreenEdgePanGestureRecognizer
         }
         set {
             objc_setAssociatedObject(self, &AssociatedKeys.edgePanRecognizer, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
@@ -306,8 +302,7 @@ extension UINavigationController {
 
     var panRecognizer: UIPanGestureRecognizer! {
         get {
-            let object = objc_getAssociatedObject(self, &AssociatedKeys.panRecognizer) as? UIPanGestureRecognizer
-            return object
+            return objc_getAssociatedObject(self, &AssociatedKeys.panRecognizer) as? UIPanGestureRecognizer
         }
         set {
             objc_setAssociatedObject(self, &AssociatedKeys.panRecognizer, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
@@ -318,8 +313,7 @@ extension UINavigationController {
 extension UIGestureRecognizer {
     var strongDelegate: (any UIGestureRecognizerDelegate)? {
         get {
-            let object = objc_getAssociatedObject(self, &AssociatedKeys.strongDelegate) as? any UIGestureRecognizerDelegate
-            return object
+            return objc_getAssociatedObject(self, &AssociatedKeys.strongDelegate) as? any UIGestureRecognizerDelegate
         }
         set {
             self.delegate = newValue
